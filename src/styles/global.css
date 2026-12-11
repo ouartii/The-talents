@@ -582,3 +582,6 @@ a.ci:hover{transform:translateX(6px);color:var(--ink)}
   .blk h3{font-size:clamp(19px,5.6vw,24px)}
   .form .btn{width:100%}
 }
+/* decorative layers never catch taps; CTA content sits above its decoration */
+.cta::after,.hero::before,.phero::before,.rev::before,.lanes::before{pointer-events:none}
+.cta>*{position:relative;z-index:1}
