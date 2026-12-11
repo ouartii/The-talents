@@ -45,7 +45,6 @@ export interface SubItem { href: string; title: string; text: string; icon: Icon
 export interface NavItem { label: string; href?: string; children?: SubItem[] }
 
 export const NAV: NavItem[] = [
-  { label: 'Home', href: ROUTES.home },
   {
     label: 'Doelgroepen',
     children: [
