@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://the-talents.nl/sitemap.xml
