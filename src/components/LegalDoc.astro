@@ -1,0 +1,37 @@
+---
+import type { Article } from '@/data/legal';
+import { SITE } from '@/data/site';
+
+interface Props {
+  articles: Article[];
+}
+const { articles } = Astro.props;
+---
+<div class="legal">
+  <nav class="toc" aria-label="Inhoud">
+    <h4>Inhoud</h4>
+    <ol>{articles.map((a, i) => <li><a href={`#art-${i + 1}`}>{a.title}</a></li>)}</ol>
+  </nav>
+  <article class="prose">
+    {articles.map((a, i) => (
+      <Fragment>
+        <h2 id={`art-${i + 1}`}>{i + 1}. {a.title}</h2>
+        {a.blocks.map((b) => {
+          switch (b.type) {
+            case 'p': return <p>{b.text}</p>;
+            case 'h3': return <h3>{b.text}</h3>;
+            case 'ul': return <ul>{b.items.map((it) => <li>{it}</li>)}</ul>;
+            case 'contact': return (
+              <p>
+                {SITE.name}<br />{SITE.street}<br />{SITE.postalCode} {SITE.city}<br />
+                Telefoon: <a href={`tel:${SITE.phone}`}>{SITE.phoneLabel}</a><br />
+                E-mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
+                Website: <a href={`${SITE.domain}/`}>{SITE.domain}/</a>
+              </p>
+            );
+          }
+        })}
+      </Fragment>
+    ))}
+  </article>
+</div>

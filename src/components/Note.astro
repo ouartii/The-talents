@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  warn?: boolean;
+  class?: string;
+}
+const { warn = false, class: className } = Astro.props;
+---
+<div class:list={['note', { warn }, className]}>
+  <Icon name="info" />
+  <p><slot /></p>
+</div>

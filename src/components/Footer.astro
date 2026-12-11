@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+import BrandIcon from './BrandIcon.astro';
+import Waves from './Waves.astro';
+import { ROUTES, SITE } from '@/data/site';
+
+const zwemles = [
+  { href: ROUTES.zwemAbc, label: 'Zwem-ABC' },
+  { href: ROUTES.peuterzwemmen, label: 'Peuterzwemmen' },
+  { href: ROUTES.specifiek, label: 'Specifieke doelgroepen' },
+  { href: ROUTES.regulier, label: 'Regulier' },
+  { href: ROUTES.turbo, label: 'Turbo zwemmen' },
+  { href: ROUTES.vakantie, label: 'Vakantie zwemmen' },
+];
+const info = [
+  { href: ROUTES.tarieven, label: 'Tarieven' },
+  { href: ROUTES.betaalmomenten, label: 'Betaalmomenten' },
+  { href: ROUTES.rooster, label: 'Rooster' },
+  { href: ROUTES.inschrijven, label: 'Inschrijven' },
+  { href: ROUTES.proefles, label: 'Proefles aanvragen' },
+  { href: ROUTES.contact, label: 'Contact' },
+];
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+  <Waves fill="#fff" />
+  <div class="wrap">
+    <div class="fgrid4">
+      <div>
+        <a class="logo" href={ROUTES.home}><img src="/img/logo-the-talents.png" alt="Zwemschool The Talents" width="404" height="184" loading="lazy" /></a>
+        <p>Zwemlessen in kleine groepjes, met gediplomeerde en ervaren docenten. {SITE.tagline}</p>
+        <div class="socials">
+          <a href={SITE.facebook} aria-label="The Talents op Facebook"><BrandIcon name="facebook" /></a>
+          <a href={SITE.instagram} aria-label="The Talents op Instagram"><BrandIcon name="instagram" /></a>
+          <a href={SITE.whatsapp} aria-label="WhatsApp The Talents"><BrandIcon name="whatsapp" /></a>
+        </div>
+      </div>
+      <div><h4>Zwemles</h4><ul>{zwemles.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></div>
+      <div><h4>Informatie</h4><ul>{info.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="ct">
+          <li><Icon name="pin" /><span>{SITE.name}<br />{SITE.address}</span></li>
+          <li><Icon name="phone" /><a href={`tel:${SITE.phone}`}>{SITE.phoneLabel}</a></li>
+          <li><Icon name="mail" /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legalbar">
+      <span>© <span data-year>{year}</span> {SITE.name}. Alle rechten voorbehouden.</span>
+      <a href={ROUTES.voorwaarden}>Algemene voorwaarden</a>
+      <a href={ROUTES.privacy}>Privacyverklaring</a>
+      <a class="push" href="https://webtik.nl/">Websiteontwerp door WebTik</a>
+    </div>
+  </div>
+</footer>
+<a class="wa" href={SITE.whatsapp} aria-label="Stuur ons een WhatsApp-bericht"><BrandIcon name="whatsapp" /></a>

@@ -1,0 +1,28 @@
+---
+import Waves from './Waves.astro';
+import { ROUTES } from '@/data/site';
+
+interface Crumb { label: string; href?: string }
+interface Props {
+  title: string;
+  lead: string;
+  crumbs: Crumb[];
+  kicker?: string;
+}
+const { title, lead, crumbs, kicker } = Astro.props;
+---
+<section class="phero">
+  <Waves fill="#fff" />
+  <div class="wrap">
+    <div>
+      <ol class="crumbs" aria-label="Kruimelpad">
+        <li><a href={ROUTES.home}>Home</a></li>
+        {crumbs.map((c) => (c.href ? <li><a href={c.href}>{c.label}</a></li> : <li aria-current="page">{c.label}</li>))}
+      </ol>
+      {kicker && <p class="kicker">{kicker}</p>}
+      <h1>{title}</h1>
+      <p class="lead">{lead}</p>
+    </div>
+    <div class="swimmer" aria-hidden="true"><img src="/img/logo-zwemmer.png" alt="" width="600" height="280" /></div>
+  </div>
+</section>

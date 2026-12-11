@@ -1,0 +1,27 @@
+---
+/* Externe iframe (Google Agenda / Google Maps) met een vormgegeven terugval voor preview-omgevingen. */
+import Icon from './Icon.astro';
+import type { IconName } from '@/data/icons';
+
+interface Props {
+  src: string;
+  title: string;
+  height: number;
+  icon: IconName;
+  fallbackTitle: string;
+  fallbackText: string;
+  linkHref: string;
+  linkLabel: string;
+  class?: string;
+}
+const { src, title, height, icon, fallbackTitle, fallbackText, linkHref, linkLabel, class: className } = Astro.props;
+---
+<div class:list={['embed', className]}>
+  <iframe src={src} title={title} height={height} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <div class="fb">
+    <div class="bub"><Icon name={icon} /></div>
+    <h3>{fallbackTitle}</h3>
+    <p>{fallbackText}</p>
+    <a class="btn aqua" href={linkHref}>{linkLabel}<Icon name="ext" /></a>
+  </div>
+</div>

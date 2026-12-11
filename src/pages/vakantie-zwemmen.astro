@@ -1,0 +1,45 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import BrandIcon from '@/components/BrandIcon.astro';
+import Note from '@/components/Note.astro';
+import Cta from '@/components/Cta.astro';
+---
+<Base title="Vakantie zwemmen" description="Vakantie zwemmen bij Zwemschool The Talents: intensieve zwemcursussen in de schoolvakanties, ongeveer 120 minuten per dag, met en zonder diplomagarantie.">
+  <PageHero title="Vakantie zwemmen" kicker="Schoolvakanties" lead="Ook tijdens de schoolvakanties blijft Zwemschool The Talents in beweging!" crumbs={[{ label: 'Zwemlespakketten' }, { label: 'Vakantie zwemmen' }]} />
+
+  <section class="band" style="padding-top:clamp(20px,3vw,40px)">
+    <div class="wrap split">
+      <div class="rv">
+        <h2>Vakantie Zwemmen bij The Talents</h2>
+        <p class="lead">Wij organiseren intensieve zwemcursussen voor kinderen die in korte tijd flinke stappen willen zetten richting hun zwemdiploma.</p>
+        <p>Onze Vakantie Zwemweken zijn ideaal voor gezinnen die de vrije dagen optimaal willen benutten en hun kind extra ondersteuning willen bieden in het zwemtraject. Tijdens deze weken volgen kinderen meerdere dagen achter elkaar zwemlessen van ongeveer 120 minuten per dag, onder begeleiding van onze deskundige instructeurs.</p>
+        <p>Er zijn verschillende lespakketten beschikbaar – zowel mét als zonder diplomagarantie – afgestemd op het niveau van het kind. Ook huidige deelnemers aan onze reguliere of turbozwemlessen kunnen zich hiervoor aanmelden.</p>
+        <Note warn><b>Let op:</b> de vakantiecursussen gaan alleen door bij voldoende aanmeldingen én beschikbare zwemwatercapaciteit.</Note>
+      </div>
+      <div class="media rv d1">
+        <div class="frame" style="aspect-ratio:1"><img src="/img/kinderen-zwemles-groep.webp" alt="Kinderen genieten van een intensieve vakantiezwemcursus" width="800" height="800" loading="lazy" /></div>
+        <div class="tag">± 120 minuten<small>per dag</small></div>
+        <img class="ball-deco" src="/img/strandbal.png" alt="" style="left:-20px;top:-24px" width="69" height="69" />
+      </div>
+    </div>
+  </section>
+
+  <section class="band pool">
+    <div class="wrap">
+      <div class="sh rv">
+        <p class="kicker">Programma en planning</p>
+        <h2>Wanneer hoort u de data?</h2>
+        <p class="lead">Het definitieve programma voor elke schoolvakantie wordt ongeveer een maand van tevoren gecommuniceerd via:</p>
+      </div>
+      <div class="grid g3">
+        <div class="card rv"><span class="ic" style="color:var(--aqua)"><Icon name="mail" /></span><h3>E-mail</h3><p>In uw inbox, zodra het programma vaststaat.</p></div>
+        <div class="card rv d1"><span class="ic" style="color:#25D366"><BrandIcon name="whatsapp" /></span><h3>WhatsApp</h3><p>Rechtstreeks op uw telefoon.</p></div>
+        <div class="card rv d2"><span class="ic" style="color:var(--blue)"><Icon name="grid" /></span><h3>Wescore</h3><p>Ons eigen platform.</p></div>
+      </div>
+      <Note class="rv">Zolang de data nog niet zijn gedeeld via deze kanalen, is deelname nog onder voorbehoud.</Note>
+    </div>
+  </section>
+  <Cta />
+</Base>

@@ -1,0 +1,55 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import BrandIcon from '@/components/BrandIcon.astro';
+import ContactForm from '@/components/ContactForm.astro';
+import Embed from '@/components/Embed.astro';
+import Cta from '@/components/Cta.astro';
+import { EMBEDS, SITE } from '@/data/site';
+---
+<Base title="Contact" description="Neem contact op met Zwemschool The Talents, Snelliuslaan 1, 1171 CZ Badhoevedorp. Bel 06 27 088 616 of mail info@the-talents.nl.">
+  <PageHero title="Contact" kicker="Wij helpen u graag" lead="Heeft u vragen? Neem dan gerust contact met ons op door te bellen, te mailen of door gebruik te maken van het contactformulier." crumbs={[{ label: 'Contact' }]} />
+
+  <section class="band" style="padding-top:clamp(20px,3vw,40px)">
+    <div class="wrap split" style="align-items:start">
+      <div class="stack">
+        <div class="rv"><h2>Heeft u vragen?</h2><p class="lead">Neem dan gerust contact met ons op door te bellen, mailen of door gebruik te maken van het contactformulier.</p></div>
+        <div class="cinfo rv d1">
+          <a class="ci" href={SITE.maps}><span class="i"><Icon name="pin" /></span><span><b>Adres</b><span>{SITE.address}</span></span></a>
+          <a class="ci" href={`tel:${SITE.phone}`}><span class="i"><Icon name="phone" /></span><span><b>Telefoonnummer</b><span>{SITE.phoneLabel}</span></span></a>
+          <a class="ci" href={`mailto:${SITE.email}`}><span class="i"><Icon name="mail" /></span><span><b>E-mailadres</b><span>{SITE.email}</span></span></a>
+          <a class="ci" href={SITE.whatsapp}><span class="i" style="color:#25D366"><BrandIcon name="whatsapp" /></span><span><b>WhatsApp</b><span>Stuur ons een bericht</span></span></a>
+        </div>
+        <div class="rv d2">
+          <h3>Volg ons</h3>
+          <div class="socials">
+            <a href={SITE.facebook} aria-label="Facebook" style="background:var(--navy)"><BrandIcon name="facebook" /></a>
+            <a href={SITE.instagram} aria-label="Instagram" style="background:var(--navy)"><BrandIcon name="instagram" /></a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 class="rv" style="font-size:clamp(26px,3vw,34px)">Contactformulier</h2>
+        <ContactForm kind="contact" />
+      </div>
+    </div>
+  </section>
+
+  <section class="band pool">
+    <div class="wrap">
+      <Embed
+        class="rv"
+        src={EMBEDS.map}
+        title={`Kaart: ${SITE.name}, ${SITE.street}, ${SITE.city}`}
+        height={460}
+        icon="pin"
+        fallbackTitle={SITE.address}
+        fallbackText="Op de live website ziet u hier de Google Maps-kaart met onze locatie. Parkeren is gratis."
+        linkHref={SITE.maps}
+        linkLabel="Route plannen"
+      />
+    </div>
+  </section>
+  <Cta />
+</Base>

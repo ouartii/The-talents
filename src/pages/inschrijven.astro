@@ -1,0 +1,49 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import Note from '@/components/Note.astro';
+import { EMBEDS, ROUTES, SITE, STEPS_SHORT } from '@/data/site';
+
+const stepText = [
+  'Vul het formulier in met de gegevens van u en uw kind.',
+  'De strippenkaart met veel flexibiliteit of het voordelige abonnement.',
+  'De eerste zwemles wordt in samenspraak met u ingepland.',
+];
+---
+<Base title="Inschrijven" description="Schrijf uw kind online in bij Zwemschool The Talents. Zwemles in kleine groepjes, beperkte wachtlijsten: uw kind kan vrijwel direct starten.">
+  <PageHero title="Inschrijven" kicker="Welkom bij The Talents" lead="Schrijf uw kind in via ons online inschrijfformulier. Na uw inschrijving plannen we in overleg de eerste zwemles." crumbs={[{ label: 'Inschrijven' }]} />
+
+  <section class="band" style="padding-top:clamp(20px,3vw,40px)">
+    <div class="wrap split wide" style="align-items:start">
+      <div class="embed wescore rv" id="inschrijfformulier">
+        <!-- We-Score inschrijfformulier (zelfde embed als op de huidige site; werkt alleen op the-talents.nl) -->
+        <script is:inline define:vars={{ token: EMBEDS.wescoreToken, formId: EMBEDS.wescoreId }}>
+          (function (d, s, t, i) { var f = d.getElementsByTagName(s)[0], j = d.createElement(s); j.async = true; j.src = 'https://the-talents.we-score-api.nl/api/forms/js?token=' + t + '&id=' + i; f.parentNode.insertBefore(j, f); })(document, 'script', token, formId);
+        </script>
+        <div id={EMBEDS.wescoreId}><p class="loading"><i aria-hidden="true"></i>Het inschrijfformulier wordt geladen…</p></div>
+        <div class="fb">
+          <div class="bub"><Icon name="edit" /></div>
+          <h3>Het inschrijfformulier van We-Score</h3>
+          <p>Hier laadt op de live website het beveiligde inschrijfformulier van ons leerlingvolgsysteem We-Score. In deze preview kan het niet worden geladen.</p>
+          <a class="btn" href={ROUTES.proefles}>Liever eerst een proefles?<Icon name="arr" class="arr" /></a>
+        </div>
+      </div>
+      <aside class="stack">
+        <div class="card rv d1">
+          <h3>Zo werkt het</h3>
+          <ol class="track" style="margin-top:14px">
+            {STEPS_SHORT.map((s, i) => (
+              <li style="background:var(--pool);border-color:var(--line)"><div><h3 style="color:var(--navy)">{s.title}</h3><p style="color:var(--ink-2)">{stepText[i]}</p></div></li>
+            ))}
+          </ol>
+        </div>
+        <Note class="rv d2">De inschrijfkosten bedragen €30. Kinderen kunnen worden ingeschreven vanaf 3,5 jaar. Bekijk ook de <a href={ROUTES.tarieven}>tarieven</a> en de <a href={ROUTES.voorwaarden}>algemene voorwaarden</a>.</Note>
+        <div class="cinfo rv d3">
+          <a class="ci" href={`tel:${SITE.phone}`}><span class="i"><Icon name="phone" /></span><span><b>Vragen? Bel ons</b><span>{SITE.phoneLabel}</span></span></a>
+          <a class="ci" href={`mailto:${SITE.email}`}><span class="i"><Icon name="mail" /></span><span><b>Of mail ons</b><span>{SITE.email}</span></span></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>

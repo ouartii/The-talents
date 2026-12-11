@@ -1,0 +1,33 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import PriceCard from '@/components/PriceCard.astro';
+import Note from '@/components/Note.astro';
+import Cta from '@/components/Cta.astro';
+import { PRICES, ROUTES, STEPS_SHORT } from '@/data/site';
+
+const order = [PRICES.abc, PRICES.strippenkaart, PRICES.turbo, PRICES.peuter, PRICES.zwemvaardigheid, PRICES.snorkelen];
+---
+<Base title="Tarieven" description="Tarieven zwemles bij Zwemschool The Talents: Zwemles ABC vanaf €17 per les, strippenkaart, turbo pakketten, peuterzwemmen, zwemvaardigheid en snorkelen.">
+  <PageHero title="Tarieven voor zwemlessen" kicker="Heldere prijzen" lead="Kies het pakket dat bij uw kind past: van het voordelige ABC-abonnement tot de flexibele strippenkaart en de turbo pakketten." crumbs={[{ label: 'Tarieven' }]} />
+
+  <section class="band" style="padding-top:clamp(20px,3vw,40px)">
+    <div class="wrap">
+      <div class="prices">{order.map((p) => <PriceCard price={p} />)}</div>
+      <Note class="rv">Alle tarieven op de website zijn exclusief inschrijf- en afzwemkosten. Lesgeld betaalt u per blok; bekijk de <a href={ROUTES.betaalmomenten}>betaalmomenten</a>.</Note>
+    </div>
+  </section>
+
+  <div class="rope aqua" aria-hidden="true"></div>
+  <section class="band pool">
+    <div class="wrap">
+      <div class="sh c rv"><p class="kicker">The Talents</p><h2>Onze werkwijze</h2></div>
+      <div class="route r3">
+        {STEPS_SHORT.map((s, i) => (
+          <div class:list={['step', 'rv', i > 0 && `d${i}`]}><div class="disc">{i + 1}</div><div><h3>{s.title}</h3><p>{s.text}</p></div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

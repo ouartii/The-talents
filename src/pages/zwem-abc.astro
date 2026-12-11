@@ -1,0 +1,42 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import PriceCard from '@/components/PriceCard.astro';
+import Icon from '@/components/Icon.astro';
+import Cta from '@/components/Cta.astro';
+import { PRICES, ROUTES } from '@/data/site';
+
+const diplomas = [
+  { disc: 'A', title: 'Diploma A', text: 'Dit is het eerste officiële zwemdiploma en een belangrijke mijlpaal. Kinderen leren hier de basisvaardigheden zoals drijven, onder water gaan, oriënteren, klimmen uit het water en natuurlijk de basis van schoolslag en rugslag.' },
+  { disc: 'B', title: 'Diploma B', text: 'Tijdens deze lessen worden de vaardigheden van diploma A uitgebreid. Kinderen krijgen meer uithoudingsvermogen, leren veilig zwemmen met kleding aan en verbeteren hun techniek.' },
+  { disc: 'C', title: 'Diploma C', text: 'Diploma C sluit het Zwem-ABC af. Hiermee toont het kind aan dat het veilig kan zwemmen in situaties die vergelijkbaar zijn met open water (zoals recreatieplassen of meren zonder stroming). Oriëntatie, zelfredzaamheid en zwemmen in moeilijke omstandigheden staan centraal.' },
+];
+---
+<Base title="Zwem-ABC" description="Zwem-ABC bij Zwemschool The Talents: diploma A, B en C. De basis voor veilig en zelfverzekerd zwemmen. Zwemles ABC regulier vanaf €17 per les.">
+  <PageHero title="Zwem-ABC" kicker="Diploma A, B en C" lead="De basis voor zwemveiligheid: drie diploma’s voor veilig en zelfverzekerd zwemmen, in het zwembad én in open water." crumbs={[{ label: 'Doelgroepen', href: ROUTES.doelgroepen }, { label: 'Zwem-ABC' }]} />
+
+  <section class="band" style="padding-top:clamp(20px,3vw,40px)">
+    <div class="wrap split" style="align-items:start">
+      <div class="rv">
+        <h2>Zwem-ABC – de basis voor zwemveiligheid</h2>
+        <p class="lead">Het Zwem-ABC bestaat uit drie diploma’s: A, B en C. Deze vormen samen een stevige basis voor veilig en zelfverzekerd zwemmen, zowel in zwembaden als in open water.</p>
+        <div class="frame mt" style="aspect-ratio:3/2"><img src="/img/zwembad-banen.webp" alt="Kinderen zwemmen baantjes tijdens de zwemles" width="354" height="234" loading="lazy" /></div>
+      </div>
+      <PriceCard price={PRICES.abc} />
+    </div>
+  </section>
+
+  <div class="rope aqua" aria-hidden="true"></div>
+  <section class="band pool">
+    <div class="wrap">
+      <div class="sh c rv"><h2>Drie diploma’s, één doel</h2><p class="lead">Van de eerste slagen tot zwemmen in situaties zoals open water.</p></div>
+      <div class="route r3">
+        {diplomas.map((d, i) => (
+          <div class:list={['step', 'rv', i > 0 && `d${i}`]}><div class="disc">{d.disc}</div><div><h3>{d.title}</h3><p>{d.text}</p></div></div>
+        ))}
+      </div>
+      <div class="btns" style="justify-content:center"><a class="btn aqua" href={ROUTES.specifiek}>Na het ABC: zwemvaardigheid<Icon name="arr" class="arr" /></a></div>
+    </div>
+  </section>
+  <Cta />
+</Base>

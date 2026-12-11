@@ -1,0 +1,25 @@
+---
+/* De twee golflijnen uit het logo (aqua + framboos) met een gevulde golf eronder. */
+interface Props {
+  fill?: string;
+}
+const { fill = '#fff' } = Astro.props;
+
+const WIDTH = 2880;
+function wave(period: number, amp: number, y: number): string {
+  let d = `M0 ${y} Q${period / 4} ${y - amp} ${period / 2} ${y}`;
+  for (let x = period / 2; x < WIDTH; ) {
+    x += period / 2;
+    d += ` T${x} ${y}`;
+  }
+  return d;
+}
+const filled = `${wave(360, 26, 64)} L${WIDTH} 120 L0 120 Z`;
+const aqua = wave(480, 18, 50);
+const rasp = wave(360, 14, 38);
+---
+<div class="waves" aria-hidden="true">
+  <svg class="w2" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={aqua} fill="none" stroke="#0A8BC4" stroke-width="5" opacity=".9" /></svg>
+  <svg class="w3" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={rasp} fill="none" stroke="#E0385A" stroke-width="4" /></svg>
+  <svg viewBox="0 0 2880 120" preserveAspectRatio="none"><path d={filled} fill={fill} /></svg>
+</div>

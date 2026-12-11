@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import { ROUTES, VOORWAARDEN_DOCX, type Price } from '@/data/site';
+
+interface Props {
+  price: Price;
+}
+const { price } = Astro.props;
+---
+<article class:list={['price', 'rv', { hl: price.highlight }]} style={price.accent ? `--c:${price.accent}` : undefined}>
+  {price.flag && <span class="flag">{price.flag}</span>}
+  <h3>{price.title}</h3>
+  <p class="desc">{price.description}</p>
+  <div class="amt">{price.amount}<small>{price.per}</small></div>
+  {price.alternatives && <ul class="alt">{price.alternatives.map((a) => <li>{a}</li>)}</ul>}
+  <ul class="ticks">{price.features.map((f) => <li>{f}</li>)}</ul>
+  {price.download && <a class="dl" href={VOORWAARDEN_DOCX} download><Icon name="dl" />Download hier de voorwaarden</a>}
+  <a class:list={['btn', { aqua: !price.highlight }]} href={ROUTES.inschrijven}>Inschrijven<Icon name="arr" class="arr" /></a>
+</article>

@@ -1,0 +1,61 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import Cta from '@/components/Cta.astro';
+import { ROUTES, TURBO_PAKKETTEN, VOORWAARDEN_DOCX } from '@/data/site';
+
+const checks = ['Leeftijd (minimaal 5 jaar)', 'Zelfstandigheid in een groep', 'Concentratie en motivatie', 'Vertrouwdheid in het water (denk aan spetteren, onder water gaan, drijven)'];
+---
+<Base title="Turbo zwemmen" description="Turbo zwemmen bij Zwemschool The Talents: in kortere tijd naar het zwemdiploma, met diplomagarantie. Doe eerst de Talents-Test.">
+  <PageHero title="Turbo zwemmen" kicker="Versneld traject" lead="Snel en verantwoord naar het zwemdiploma met het Turbo Zwemprogramma van The Talents." crumbs={[{ label: 'Zwemlespakketten' }, { label: 'Turbo zwemmen' }]} />
+
+  <section class="band" style="padding-top:clamp(20px,3vw,40px)">
+    <div class="wrap split">
+      <div class="rv">
+        <h2>Snel en verantwoord met Turbo Zwemmen</h2>
+        <p class="lead">Wil je dat jouw kind in een kortere periode zijn of haar diploma haalt? Dan is het Turbo Zwemprogramma van The Talents een uitstekende keuze. Dit is een versnelde, intensieve route waarin kinderen op een speelse maar doelgerichte manier worden klaargestoomd voor hun diploma.</p>
+        <div class="grid g2 mt">
+          <div class="card" style="padding:22px"><span class="ic" style="color:var(--rasp)"><Icon name="bolt" /></span><h4>Versnelde aanpak</h4><p>Zonder concessies aan kwaliteit.</p></div>
+          <div class="card" style="padding:22px"><span class="ic" style="color:var(--rasp)"><Icon name="heart" /></span><h4>Diplomagarantie</h4><p>Is je kind er nog niet klaar voor na het traject? Dan mag hij of zij kosteloos door blijven lessen tot het diploma behaald is.</p></div>
+        </div>
+      </div>
+      <div class="media rv d1">
+        <div class="frame" style="aspect-ratio:1"><img src="/img/instructeur-met-leerling.webp" alt="Instructeur begeleidt een leerling tijdens het turbo zwemprogramma" width="768" height="768" loading="lazy" /></div>
+        <div class="tag">Diplomagarantie<small>Kosteloos doorlessen</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band deep">
+    <div class="wrap split" style="align-items:start">
+      <div class="rv">
+        <p class="kicker">De Talents-Test</p>
+        <h2>Klaar voor Turbo? Doe de Talents-Test</h2>
+        <p class="lead">Niet elk kind is direct geschikt voor het Turbo Zwemprogramma – en dat is prima. Daarom plannen we vooraf altijd een korte zwemcheck. Zo kijken we samen of je kind voldoende waterervaring heeft en klaar is voor deze uitdaging.</p>
+      </div>
+      <div class="rv d1">
+        <h3>We letten onder andere op:</h3>
+        <ul class="ticks">{checks.map((c) => <li>{c}</li>)}</ul>
+        <p class="mt" style="color:#C9D5FF">Het afnemen van een pakket gebeurt altijd in overleg met Zwemschool The Talents. Op basis van een persoonlijk advies kijken we samen welk traject het beste past bij uw kind.</p>
+        <p style="color:#C9D5FF">Heeft uw kind al een zwemdiploma behaald bij een andere zwemorganisatie? Dan plannen we eerst een zwemtest in om het juiste instapniveau te bepalen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band pool">
+    <div class="wrap">
+      <div class="sh c rv"><h2>Lesgeld pakketten</h2></div>
+      <div class="grid g3" style="max-width:900px;margin-inline:auto">
+        {TURBO_PAKKETTEN.map((p, i) => (
+          <div class:list={['blk', 'rv', `d${i}`]} style="margin-top:0"><span class="n" style="margin:0 auto 12px;background:var(--rasp)"><span>Pakket<b>{p.diploma}</b></span></span><h3>{p.price}</h3><p>Lesgeld pakket {p.diploma}</p></div>
+        ))}
+      </div>
+      <div class="btns" style="justify-content:center">
+        <a class="btn" href={ROUTES.proefles}>Plan de Talents-Test<Icon name="arr" class="arr" /></a>
+        <a class="btn ghost" href={VOORWAARDEN_DOCX} download><Icon name="dl" />Voorwaarden pakketten</a>
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

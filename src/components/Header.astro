@@ -1,0 +1,74 @@
+---
+import Icon from './Icon.astro';
+import { NAV, ROUTES, SITE } from '@/data/site';
+
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const isCurrent = (href?: string) => href === path;
+const current = (href?: string) => (isCurrent(href) ? 'page' : undefined);
+---
+<a class="skip" href="#main">Naar de inhoud</a>
+<div class="util">
+  <div class="wrap">
+    <a href={`tel:${SITE.phone}`}><Icon name="phone" />{SITE.phoneLabel}</a>
+    <a href={`mailto:${SITE.email}`} class="hide-xs"><Icon name="mail" />{SITE.email}</a>
+    <span class="push hide-s" style="display:inline-flex;gap:7px;align-items:center"><Icon name="pin" />{SITE.address}</span>
+    <a href={ROUTES.proefles} class="hide-xs"><Icon name="star" />Proefles aanvragen</a>
+  </div>
+</div>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="brand" href={ROUTES.home} aria-label="Zwemschool The Talents, naar de homepage">
+      <img src="/img/logo-the-talents.png" alt="Zwemschool The Talents logo" width="404" height="184" />
+    </a>
+    <nav class="nav" aria-label="Hoofdmenu">
+      <ul>
+        {NAV.map((item) =>
+          item.children ? (
+            <li class:list={['has', { cur: item.children.some((c) => isCurrent(c.href)) }]}>
+              <button class="nl" type="button" aria-expanded="false" aria-haspopup="true">{item.label}<Icon name="down" /></button>
+              <ul class="sub">
+                {item.children.map((c) => (
+                  <li>
+                    <a href={c.href} aria-current={current(c.href)}>
+                      <span class="dot"><Icon name={c.icon} /></span>
+                      <span>{c.title}<small>{c.text}</small></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ) : (
+            <li><a class="nl" href={item.href} aria-current={current(item.href)}>{item.label}</a></li>
+          )
+        )}
+      </ul>
+      <a class="btn sm" href={ROUTES.inschrijven} style="margin-left:10px">Inschrijven<Icon name="arr" class="arr" /></a>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu openen" aria-controls="drawer" aria-expanded="false"><Icon name="menu" /></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <div class="top">
+    <img src="/img/logo-the-talents.png" alt="The Talents" width="404" height="184" />
+    <button class="x" type="button" aria-label="Menu sluiten"><Icon name="x" /></button>
+  </div>
+  {NAV.map((item) =>
+    item.children ? (
+      <Fragment>
+        <h4>{item.label}</h4>
+        {item.children.map((c) => <a class="dl" href={c.href} aria-current={current(c.href)}>{c.title}<Icon name="arr" /></a>)}
+      </Fragment>
+    ) : (
+      <a class="dl" href={item.href} aria-current={current(item.href)}>{item.label}<Icon name="arr" /></a>
+    )
+  )}
+  <a class="btn" href={ROUTES.inschrijven}>Inschrijven<Icon name="arr" class="arr" /></a>
+  <a class="btn ghost light" style="margin-top:10px;width:100%" href={ROUTES.proefles}>Proefles aanvragen</a>
+  <div class="contact">
+    <a href={`tel:${SITE.phone}`}>{SITE.phoneLabel}</a>
+    <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    <span style="color:#AFC0F5">{SITE.address}</span>
+  </div>
+</div>

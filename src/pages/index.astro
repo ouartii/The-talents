@@ -1,0 +1,202 @@
+---
+import Base from '@/layouts/Base.astro';
+import Icon from '@/components/Icon.astro';
+import Waves from '@/components/Waves.astro';
+import Reviews from '@/components/Reviews.astro';
+import Faq from '@/components/Faq.astro';
+import Cta from '@/components/Cta.astro';
+import { FAQ, ROUTES, SITE, STEPS, UNIEK } from '@/data/site';
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const diplomas = [
+  { disc: 'A', title: 'Diploma A', text: 'Drijven, onder water gaan, oriënteren en de basis van schoolslag en rugslag.' },
+  { disc: 'B', title: 'Diploma B', text: 'Meer uithoudingsvermogen, veilig zwemmen met kleding aan en betere techniek.' },
+  { disc: 'C', title: 'Diploma C', text: 'Veilig zwemmen in situaties die vergelijkbaar zijn met open water.' },
+  { disc: '1·2·3', title: 'Zwemvaardigheid', text: 'Uitdagend, sportief en afwisselend: voor kinderen die verder willen.' },
+];
+---
+<Base
+  fullTitle
+  title="Zwemschool The Talents | Zwemles in kleine groepjes, Badhoevedorp & Amsterdam"
+  description="Zwemschool The Talents: zwemles in kleine groepjes met gediplomeerde, ervaren docenten. Zwem-ABC, peuterzwemmen en turbozwemmen. Beperkte wachtlijsten, uw kind kan vrijwel direct starten."
+  jsonLd={[faqLd]}
+>
+  <section class="hero">
+    <Waves fill="#fff" />
+    <div class="wrap">
+      <div>
+        <p class="tagline"><b>Zwemschool</b>{SITE.tagline}</p>
+        <h1>Zwemlessen in <em>kleine groepjes</em></h1>
+        <p class="lead">Zwemschool The Talents is een zwemschool met jarenlange ervaring, voortgekomen uit onze passie voor zwemles geven. Met plezier en zelfvertrouwen leren zwemmen, met zeer ervaren en gediplomeerde docenten.</p>
+        <div class="btns">
+          <a class="btn" href={ROUTES.inschrijven}>Aanmelden<Icon name="arr" class="arr" /></a>
+          <a class="btn ghost light" href={ROUTES.proefles}>Proefles aanvragen</a>
+        </div>
+        <div class="facts">
+          <div><b>45 min</b><span>per zwemles</span></div>
+          <div><b>A·B·C</b><span>ENVOZ-diploma's</span></div>
+          <div><b>3</b><span>lesdagen per week</span></div>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="ph p1"><img src="/img/instructeur-met-leerling.webp" alt="Instructeur van The Talents helpt een leerling bij de rand van het zwembad" width="768" height="768" fetchpriority="high" /></div>
+        <div class="ph p2"><img src="/img/kinderen-zwemles-groep.webp" alt="Blije kinderen tijdens zwemles in een kleine groep" width="800" height="800" /></div>
+        <img class="ball" src="/img/strandbal.png" alt="" width="69" height="69" />
+        <div class="badge"><span class="mi fluit" aria-hidden="true"></span><div><b>Beperkte wachtlijsten</b><span>Uw kind kan vrijwel direct starten.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tight" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sr">Waarom kiezen voor The Talents?</h2>
+      <div class="grid g3 usp">
+        <article class="card rv"><span class="mi fluit" aria-hidden="true"></span><h3>Beperkte wachtlijsten</h3><p>Uw kind kan vrijwel direct starten.</p></article>
+        <article class="card rv d1"><span class="mi flippers" aria-hidden="true"></span><h3>Kwaliteit voor dezelfde prijs</h3><p>Zwemmen in kleine groepjes voor hetzelfde tarief.</p></article>
+        <article class="card rv d2"><span class="mi badmeester" aria-hidden="true"></span><h3>Gediplomeerd &amp; ervaren</h3><p>Zeer ervaren en gediplomeerde docenten.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:clamp(24px,3vw,40px)">
+    <div class="wrap split">
+      <div class="media rv">
+        <div class="frame" style="aspect-ratio:4/4.3"><img src="/img/team-the-talents.webp" alt="Het team van Zwemschool The Talents bij het zwembad" width="1200" height="1248" loading="lazy" /></div>
+        <div class="tag">Passie voor zwemles<small>Team The Talents</small></div>
+      </div>
+      <div class="rv d1">
+        <p class="kicker">Over ons</p>
+        <h2>Zwemschool The Talents</h2>
+        <p>Zwemschool The Talents is een zwemschool met jarenlange ervaring en is voortgekomen uit onze passie voor zwemles geven. Deze toewijding is duidelijk zichtbaar in ons team en onze lesmethoden.</p>
+        <p>Naast onze passie voor zwemles geven, hechten wij ook veel waarde aan de pedagogische kant van het zwemonderwijs. Onze instructeurs zijn getraind om niet alleen zwemvaardigheden aan te leren, maar ook om een veilige, ondersteunende en stimulerende omgeving te creëren waarin kinderen zich op hun gemak voelen en optimaal kunnen leren. We geloven dat het opbouwen van zelfvertrouwen en het bevorderen van positieve leerervaringen essentieel zijn voor het succes van onze leerlingen.</p>
+        <div class="btns">
+          <a class="btn" href={ROUTES.inschrijven}>Inschrijven<Icon name="arr" class="arr" /></a>
+          <a class="btn ghost" href={ROUTES.doelgroepen}>Bekijk de doelgroepen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rope aqua" aria-hidden="true"></div>
+  <section class="band pool">
+    <div class="wrap">
+      <div class="sh rv">
+        <p class="kicker">Vijf banen voorsprong</p>
+        <h2>Wat maakt ons uniek?</h2>
+        <p class="lead">Kwaliteit zit in de details: van de groepsgrootte tot het moment dat u gratis parkeert.</p>
+      </div>
+      <div class="lanes rv">
+        {UNIEK.map((u, i) => (
+          <div class="lane">
+            <span class="no">{i + 1}</span>
+            <div><h3>{u.title}</h3><p>{u.text}</p></div>
+            {u.anchor && <a class="go" href={`#${u.anchor}`}>Lees meer<Icon name="arr" /></a>}
+          </div>
+        ))}
+      </div>
+      <div class="btns" style="justify-content:center">
+        <a class="btn" href={ROUTES.tarieven}>Tarieven<Icon name="arr" class="arr" /></a>
+        <a class="btn ghost" href={ROUTES.proefles}>Aanmelden proefles</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="maatwerk">
+    <div class="wrap split">
+      <div class="rv">
+        <p class="kicker">Maatwerk</p>
+        <h2>Zwemlessen met maatwerk</h2>
+        <p>Maatwerk is een essentieel aspect van ons zwemonderwijs bij Zwemschool The Talents. Wij zien elk kind als individu en erkennen dat elk kind zijn eigen leerproces doorloopt. Daarom organiseren wij elke week proef- en afzwemmomenten tijdens de lessen.</p>
+        <p>We begrijpen dat elk kind uniek is en zijn eigen leerbehoeften en -tempo heeft. Daarom passen we onze lesmethoden en instructie aan op basis van de individuele behoeften van elke leerling.</p>
+        <p>Onze ervaren instructeurs zijn bedreven in het observeren van de vaardigheden en het gedrag van elk kind en passen hun aanpak dienovereenkomstig aan. Of een kind nu snel leert en zich snel ontwikkelt, of extra tijd en aandacht nodig heeft om bepaalde vaardigheden onder de knie te krijgen, we streven ernaar om een lesomgeving te creëren die aansluit bij de unieke behoeften van elke leerling.</p>
+        <p>Door maatwerk kunnen we ervoor zorgen dat elk kind zich op zijn gemak voelt en het vertrouwen krijgt om te leren zwemmen op zijn eigen tempo en niveau. Dit stelt ons in staat om een effectieve en plezierige leerervaring te bieden, waarbij de focus ligt op het individuele leerproces en de vooruitgang van elke leerling.</p>
+        <div class="btns">
+          <a class="btn" href={ROUTES.inschrijven}>Direct starten<Icon name="arr" class="arr" /></a>
+          <a class="btn ghost" href={ROUTES.tarieven}>Tarieven</a>
+        </div>
+      </div>
+      <div class="media rv d1">
+        <div class="frame" style="aspect-ratio:1"><img src="/img/instructeur-met-leerling.webp" alt="Persoonlijke begeleiding: instructeur en leerling bij de zwembadrand" width="768" height="768" loading="lazy" /></div>
+        <div class="tag">Elke week<small>proef- en afzwemmomenten</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band pool" id="kleine-groep">
+    <div class="wrap split flip">
+      <div class="rv d1">
+        <p class="kicker">Kleine groepen</p>
+        <h2>Zwemles in een kleine groep</h2>
+        <p>Bij Zwemschool The Talents streven we ernaar om een optimale leeromgeving te bieden door te werken met kleine groepen. Door bewust te kiezen voor kleinere groepen kunnen we meer individuele aandacht geven aan elke leerling en een persoonlijkere benadering hanteren. Dit zorgt ervoor dat onze instructeurs beter kunnen inspelen op de behoeften en leerstijlen van elk kind.</p>
+        <p>Kleine groepen stellen ons ook in staat om een veilige en ondersteunende omgeving te creëren waarin kinderen zich op hun gemak voelen om te leren en te experimenteren. Leerlingen kunnen meer interactie hebben met de instructeur en elkaar, waardoor ze elkaar kunnen aanmoedigen en van elkaar kunnen leren.</p>
+        <p>Bovendien maakt het werken met kleine groepen het mogelijk om de voortgang van elke leerling nauwlettend te volgen en individuele uitdagingen aan te gaan. Dit draagt bij aan een effectiever leerproces en een hogere mate van betrokkenheid bij de zwemlessen.</p>
+        <div class="btns"><a class="btn" href={ROUTES.inschrijven}>Inschrijven<Icon name="arr" class="arr" /></a></div>
+      </div>
+      <div class="media rv">
+        <div class="frame" style="aspect-ratio:1"><img src="/img/kinderen-zwemles-groep.webp" alt="Zwemles in een kleine groep met badmutsen en veel plezier" width="800" height="800" loading="lazy" /></div>
+        <div class="mini" aria-hidden="true"><img src="/img/zwembad-banen.webp" alt="" width="354" height="234" loading="lazy" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sh c rv">
+        <p class="kicker">Van eerste plons tot diploma</p>
+        <h2>Het Zwem-ABC en verder</h2>
+        <p class="lead">Wij begeleiden kinderen naar hun zwemdiploma A, B of C, met ENVOZ-diploma's die wereldwijd erkend zijn. Daarna kan uw kind verder met zwemvaardigheid of snorkelen.</p>
+      </div>
+      <div class="route">
+        {diplomas.map((d, i) => (
+          <div class:list={['step', 'rv', i > 0 && `d${i}`]}><div class="disc">{d.disc}</div><div><h3>{d.title}</h3><p>{d.text}</p></div></div>
+        ))}
+      </div>
+      <div class="btns" style="justify-content:center"><a class="btn aqua" href={ROUTES.zwemAbc}>Meer over het Zwem-ABC<Icon name="arr" class="arr" /></a></div>
+    </div>
+  </section>
+
+  <section class="band pool">
+    <div class="wrap">
+      <div class="sh rv"><p class="kicker">Reviews</p><h2>Wat ouders over ons vertellen</h2></div>
+      <Reviews />
+    </div>
+  </section>
+
+  <section class="band deep" style="position:relative;overflow:hidden">
+    <div class="wrap split" style="align-items:start">
+      <div class="rv" style="position:sticky;top:130px">
+        <p class="kicker">Zo werken wij</p>
+        <h2>Onze werkwijze</h2>
+        <p class="lead">Wij bieden persoonlijke zwemlessen aan voor kinderen van alle leeftijden en niveaus. Ons doel is om elk kind met plezier en zelfvertrouwen te leren zwemmen.</p>
+        <div class="frame mt" style="aspect-ratio:4/3"><img src="/img/diploma-en-shirt-800.webp" alt="Shirt van The Talents met zwemdiploma's" width="800" height="600" loading="lazy" /></div>
+        <div class="btns"><a class="btn" href={ROUTES.inschrijven}>Aanmelden voor zwemles<Icon name="arr" class="arr" /></a></div>
+      </div>
+      <ol class="track">
+        {STEPS.map((s, i) => <li class="rv"><div><h3>Stap {i + 1}: {s.title}</h3><p>{s.text}</p></div></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split" style="align-items:start">
+      <div class="rv">
+        <p class="kicker">FAQ</p>
+        <h2>Veelgestelde vragen</h2>
+        <p class="lead">Staat uw vraag er niet bij? Bel <a href={`tel:${SITE.phone}`}>{SITE.phoneLabel}</a> of mail <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+        <img class="faq-kid" src="/img/jongen-zwembroek.webp" alt="Lachende jongen in zwembroek met zwembril" width="333" height="506" loading="lazy" />
+      </div>
+      <Faq />
+    </div>
+  </section>
+
+  <Cta
+    title="Op zoek naar de beste zwemschool?"
+    text="Bent u nog niet overtuigd en wilt u eerst een keer komen kijken? U bent van harte welkom. Neem contact met ons op voor meer informatie."
+    primary={{ href: ROUTES.contact, label: 'Contact opnemen' }}
+    secondary={{ href: ROUTES.proefles, label: 'Proefles aanvragen' }}
+  />
+</Base>

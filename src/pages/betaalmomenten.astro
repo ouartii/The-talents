@@ -1,0 +1,36 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import Note from '@/components/Note.astro';
+import Cta from '@/components/Cta.astro';
+import { BLOKKEN, ROUTES } from '@/data/site';
+---
+<Base title="Betaalmomenten" description="Betaalmomenten bij Zwemschool The Talents: lesgeld betaalt u per blok, vóór de start van het nieuwe blok. Blok 1 augustus, blok 2 november, blok 3 januari, blok 4 april.">
+  <PageHero title="Betaalmomenten" kicker="Lesgeld" lead="Lesgeld betaling in blokken: elk kind betaalt het lesgeld voordat het nieuwe blok start." crumbs={[{ label: 'Tarieven', href: ROUTES.tarieven }, { label: 'Betaalmomenten' }]} />
+
+  <section class="band pool">
+    <div class="wrap">
+      <div class="sh rv"><h2>Lesgeld betaling in blokken</h2><p class="lead">Elk kind betaalt het lesgeld voordat het nieuwe blok start. Zie onderstaand rooster voor de betaalmomenten.</p></div>
+      <div class="season" style="margin-top:50px">
+        {BLOKKEN.map((b, i) => (
+          <div class:list={['blk', 'rv', `d${i}`]}><span class="n"><span>Blok<b>{b.blok}</b></span></span><h3>{b.maand}</h3><p>Betaalmoment blok {b.blok}</p></div>
+        ))}
+      </div>
+      <Note class="rv" >Mocht uw kind later instromen in een blok, dan betaalt u enkel de resterende lessen in het lopende blok.</Note>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="rv">
+        <h2>Hoe betaalt u?</h2>
+        <p>Betalingen dienen vóór aanvang van de zwemlessen te worden voldaan door middel van overmaken. Betalingen voor turbozwemmen dienen in één keer te worden voldaan.</p>
+        <p>De volledige afspraken leest u in onze <a href={ROUTES.voorwaarden}>algemene voorwaarden</a>.</p>
+        <div class="btns"><a class="btn" href={ROUTES.tarieven}>Bekijk de tarieven<Icon name="arr" class="arr" /></a><a class="btn ghost" href={ROUTES.rooster}>Jaarrooster</a></div>
+      </div>
+      <div class="media rv d1"><div class="frame" style="aspect-ratio:4/3"><img src="/img/diploma-en-shirt-800.webp" alt="Zwemdiploma's en shirt van The Talents" width="800" height="600" loading="lazy" /></div></div>
+    </div>
+  </section>
+  <Cta />
+</Base>

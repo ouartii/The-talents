@@ -1,0 +1,59 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import PriceCard from '@/components/PriceCard.astro';
+import Icon from '@/components/Icon.astro';
+import Note from '@/components/Note.astro';
+import Cta from '@/components/Cta.astro';
+import { PRICES, ROUTES } from '@/data/site';
+
+const activities = [
+  'Samen door het water lopen', 'Bellen blazen in het water', 'Oefenen met kopje onder gaan', 'Nat gespetterd worden',
+  'Drijven op de rug en buik', 'Van buik naar rug draaien en andersom', 'Uit het water op de kant klimmen',
+  'Zelf van de kant in het water springen', 'Op en over een mat klimmen', 'Vallen en opstaan met diverse voortbewegingsvormen',
+  'Zwemmen als een hondje (puppyzwemmen)', 'Zwemslagen (op de rug en buik)',
+];
+const questions = [
+  { title: 'Wat als je kind bang is voor water?', text: 'Als je kind zo bang is voor water dat hij niet eens in de douche of in bad wil, is peuterzwemmen een uitstekende manier om die angst te overwinnen. Het speelse karakter maakt het minder eng en helpt je kind om stap voor stap watervrij te worden.' },
+  { title: 'Peuterzwemmen versus zwemles', text: 'Bij peuterzwemmen leert je kind ook de zwemslagen, duiken en watertrappen. Deze vaardigheden komen aan bod op het moment dat een kind volledig watervrij is. Een verschil met reguliere zwemlessen is dat de kinderen daar ouder zijn dan bij het peuterzwemmen.' },
+  { title: 'Waarom is peuterzwemmen nuttig?', text: 'Hoe eerder een kind veilig is in het water, hoe beter. Hoewel kinderen pas vanaf vier à vijf jaar echt kunnen leren zwemmen, is het belangrijk om peuters al te leren zich veilig te bewegen in en om het water, aangezien verdrinking vooral voorkomt bij kinderen onder de vier jaar. Bovendien geeft peuterzwemmen kinderen een voorsprong, omdat ze al watervrij zijn.' },
+  { title: 'Wie begeleidt peuterzwemmen?', text: 'Het peuterzwemmen wordt gegeven door gediplomeerde zweminstructeurs. Als team weten wij hoe wij een kind op een veilige manier watervrij kunnen maken en kennen we allerlei spelletjes die helpen bij de ontwikkeling van vaardigheden in het water.' },
+];
+---
+<Base title="Peuterzwemmen" description="Peuterzwemmen bij Zwemschool The Talents vanaf 3,5 jaar: spelenderwijs watervrij worden in kleine groepen. €14 per les van 30 minuten.">
+  <PageHero title="Peuterzwemmen" kicker="Vanaf 3,5 jaar" lead="Een speelse en begeleide wateractiviteit voor jonge kinderen, vanaf 3,5 jaar." crumbs={[{ label: 'Doelgroepen', href: ROUTES.doelgroepen }, { label: 'Peuterzwemmen' }]} />
+
+  <section class="band" style="padding-top:clamp(20px,3vw,40px)">
+    <div class="wrap split" style="align-items:start">
+      <div class="rv" style="position:relative">
+        <h2>Peuterzwemmen bij The Talents: wat is het?</h2>
+        <p class="lead">Peuterzwemmen is een speelse en begeleide wateractiviteit voor jonge kinderen. Ook bij deze groep draait het uiteindelijk om het aanleren van zwemslagen. Daarnaast vergroten wij de vaardigheden en zelfredzaamheid van jonge kinderen in het water.</p>
+        <div style="display:flex;gap:20px;align-items:flex-end;margin-top:20px">
+          <img src="/img/jongen-zwembroek.webp" alt="Lachende jongen in zwembroek met zwembril" width="333" height="506" loading="lazy" style="width:160px" />
+          <p style="font:800 22px/1.25 var(--f-h);color:var(--navy);margin:0 0 20px">De focus van peuterzwemmen ligt op plezier.</p>
+        </div>
+        <img class="ball-deco" src="/img/strandbal.png" alt="" style="right:6%;top:-10px" width="69" height="69" />
+      </div>
+      <PriceCard price={PRICES.peuter} />
+    </div>
+  </section>
+
+  <div class="rope aqua" aria-hidden="true"></div>
+  <section class="band pool">
+    <div class="wrap">
+      <div class="sh rv"><h2>Wat leert je kind bij peuterzwemmen?</h2><p class="lead">Een kind dat al gewend is aan het zwembad en spelen in het water leuk vindt, leert later makkelijker zwemmen. Enkele activiteiten tijdens een peuterzwemcursus zijn:</p></div>
+      <ul class="chips rv">{activities.map((a) => <li><Icon name="check" />{a}</li>)}</ul>
+      <Note class="rv">Bij het peuterzwemmen verdelen wij de groep in drie niveaus, op basis van de beginsituatie van uw kind. Zo leren wij uw kind de nodige vaardigheden aan.</Note>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="grid g2">
+        {questions.map((q, i) => <article class:list={['card', 'rv', `d${i % 3}`]}><h3>{q.title}</h3><p>{q.text}</p></article>)}
+      </div>
+      <p class="center mt" style="font:800 clamp(22px,2.4vw,28px)/1.3 var(--f-h);color:var(--navy);max-width:760px;margin-inline:auto">Bij The Talents zorgen we ervoor dat jouw kind zich veilig en vertrouwd voelt in het water, terwijl jullie samen genieten van deze bijzondere tijd.</p>
+    </div>
+  </section>
+  <Cta />
+</Base>

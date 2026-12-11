@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import { ROUTES } from '@/data/site';
+
+interface Props {
+  kind: 'contact' | 'proefles';
+}
+const { kind } = Astro.props;
+const phoneRequired = kind === 'proefles';
+const messageLabel = kind === 'proefles' ? 'Specifieke wensen en/of opmerkingen' : 'Reactie of bericht';
+const submitLabel = kind === 'proefles' ? 'Aanmelden' : 'Verzenden';
+const id = (name: string) => `${name}-${kind}`;
+---
+<form class="form rv" data-form={kind} action="/verzenden.php" method="post" novalidate>
+  <input type="hidden" name="formulier" value={kind} />
+  <div class="hp" aria-hidden="true">
+    <label for={id('website')}>Website</label>
+    <input id={id('website')} name="website" tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="fgrid">
+    <div class="field">
+      <label for={id('vn')}>Voornaam <span class="req">*</span></label>
+      <input id={id('vn')} name="voornaam" autocomplete="given-name" required />
+      <p class="err">Vul uw voornaam in.</p>
+    </div>
+    <div class="field">
+      <label for={id('an')}>Achternaam <span class="req">*</span></label>
+      <input id={id('an')} name="achternaam" autocomplete="family-name" required />
+      <p class="err">Vul uw achternaam in.</p>
+    </div>
+    <div class="field">
+      <label for={id('em')}>E-mail <span class="req">*</span></label>
+      <input id={id('em')} name="email" type="email" autocomplete="email" required />
+      <p class="err">Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl.</p>
+    </div>
+    <div class="field">
+      <label for={id('tel')}>Telefoonnummer{phoneRequired && <Fragment> <span class="req">*</span></Fragment>}</label>
+      <input id={id('tel')} name="telefoon" type="tel" autocomplete="tel" inputmode="tel" required={phoneRequired} />
+      <p class="err">Vul een geldig telefoonnummer in.</p>
+    </div>
+    <div class="field full">
+      <label for={id('msg')}>{messageLabel}</label>
+      <textarea id={id('msg')} name="bericht"></textarea>
+    </div>
+  </div>
+  <button class="btn" type="submit">{submitLabel}<Icon name="arr" class="arr" /></button>
+  <p class="small">Wij gebruiken uw gegevens alleen om contact met u op te nemen. Lees onze <a href={ROUTES.privacy}>privacyverklaring</a>.</p>
+  <div class="fmsg" role="status" aria-live="polite"></div>
+</form>

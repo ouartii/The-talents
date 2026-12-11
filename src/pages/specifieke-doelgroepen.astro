@@ -1,0 +1,71 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import PriceCard from '@/components/PriceCard.astro';
+import Icon from '@/components/Icon.astro';
+import Note from '@/components/Note.astro';
+import Cta from '@/components/Cta.astro';
+import { PRICES, ROUTES } from '@/data/site';
+
+const levels = [
+  { title: 'Zwemvaardigheid 1', text: 'De kinderen leren nieuwe slagen zoals de samengestelde rugslag, maken langere afstanden en trainen op onderwatertechniek, duiken en keerpunten.' },
+  { title: 'Zwemvaardigheid 2', text: 'In deze fase leren kinderen onder andere de vlinderslag, oriëntatie onder water, combinatieopdrachten en reddingsvaardigheden. De focus ligt op kracht, techniek en controle.' },
+  { title: 'Zwemvaardigheid 3', text: 'Dit is het hoogste niveau binnen de zwemvaardigheidslijn. Kinderen beheersen inmiddels meerdere zwemslagen en voeren complexe zwemopdrachten uit. Ook wordt er getraind op elementair redden, synchroonzwemmen, overlevingstechnieken en zwemmen met hindernissen.' },
+];
+const methods = [
+  { title: 'Halliwick-methode', text: 'Gericht op ontspanning, evenwicht en vertrouwen in het water.' },
+  { title: 'Easy Swim vest', text: 'Ondersteunt kinderen bij een natuurlijke zwemhouding.' },
+  { title: 'Survival-aanpak', text: 'Leert kinderen wat ze moeten doen om zichzelf veilig te houden in het water.' },
+];
+---
+<Base title="Specifieke doelgroepen" description="Na het Zwem-ABC: Zwemvaardigheid 1, 2 en 3 en Snorkelen bij Zwemschool The Talents (€23 per les). Ook zwemles voor speciaal onderwijs met de Halliwick-methode.">
+  <PageHero title="Specifieke doelgroepen" kicker="Verder na het ABC" lead="Na het Zwem-ABC stopt het leerproces niet: zwemvaardigheid, snorkelen en zwemles voor speciaal onderwijs." crumbs={[{ label: 'Doelgroepen', href: ROUTES.doelgroepen }, { label: 'Specifieke doelgroepen' }]} />
+
+  <section class="band" style="padding-top:clamp(20px,3vw,40px)">
+    <div class="wrap"><div class="prices p2"><PriceCard price={PRICES.zwemvaardigheid} /><PriceCard price={PRICES.snorkelen} /></div></div>
+  </section>
+
+  <div class="rope aqua" aria-hidden="true"></div>
+  <section class="band pool">
+    <div class="wrap">
+      <div class="sh rv">
+        <h2>Zwemvaardigheid 1, 2 en 3 – voor kinderen die verder willen</h2>
+        <p class="lead">Na het behalen van het Zwem-ABC stopt het leerproces niet. Veel kinderen vinden zwemmen zó leuk, dat ze door willen groeien. Bij Zwemschool The Talents bieden we daarom Zwemvaardigheid 1, 2 en 3 aan. Deze lessen zijn afwisselend, sportief en uitdagend — perfect voor kinderen die graag blijven leren in het water.</p>
+      </div>
+      <div class="lvl">
+        {levels.map((l, i) => <article class:list={['card', 'rv', `d${i}`]}><span class="num">Niveau {i + 1}</span><h3>{l.title}</h3><p>{l.text}</p></article>)}
+      </div>
+      <Note class="rv"><b>Meer dan alleen leren zwemmen.</b> Zwemvaardigheid is een uitstekende voorbereiding op vervolgdisciplines zoals wedstrijdzwemmen, waterpolo, snorkelen of lifesaving. Bovendien vergroot het het zelfvertrouwen van het kind in én rondom het water.</Note>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="rv">
+        <p class="kicker">Onderwateroriëntatie</p>
+        <h2>Snorkeldiploma</h2>
+        <p>Het Snorkeldiploma (1, 2, 3) is een aanrader voor zwemmers die zich door willen ontwikkelen op onderwateroriëntatie.</p>
+        <p>Met de lessen voor dit diploma maken zwemmers kennis met de basisprincipes van het snorkelen en leren ze omgaan met de basisuitrusting en het toepassen van de juiste snorkeltechnieken.</p>
+        <div class="btns"><a class="btn" href={ROUTES.inschrijven}>Inschrijven<Icon name="arr" class="arr" /></a></div>
+      </div>
+      <div class="media rv d1"><div class="frame" style="aspect-ratio:1"><img src="/img/instructeur-met-leerling.webp" alt="Instructeur met leerling met zwembril aan de zwembadrand" width="768" height="768" loading="lazy" /></div></div>
+    </div>
+  </section>
+
+  <section class="band deep">
+    <div class="wrap split" style="align-items:start">
+      <div class="rv">
+        <p class="kicker">Extra ondersteuning</p>
+        <h2>Speciaal onderwijs</h2>
+        <p class="lead">Onze zwemlessen zijn ontwikkeld voor kinderen die net wat extra ondersteuning kunnen gebruiken. We bieden een veilige, rustige omgeving waarin elk kind op zijn eigen tempo kan groeien.</p>
+        <p>Samen zorgen deze methodes voor een speelse, veilige en effectieve zwemervaring.</p>
+        <div class="btns"><a class="btn" href="https://www.zwemschooldeduikelaar.nl/">In samenwerking met Zwemschool De Duikelaar<Icon name="ext" /></a></div>
+      </div>
+      <div class="rv d1">
+        <h3 style="margin-bottom:16px">We werken met drie belangrijke leervormen</h3>
+        <ol class="track">{methods.map((m) => <li><div><h3>{m.title}</h3><p>{m.text}</p></div></li>)}</ol>
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

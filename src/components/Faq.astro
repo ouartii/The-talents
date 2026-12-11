@@ -1,0 +1,17 @@
+---
+import { FAQ } from '@/data/site';
+---
+<div class="faq">
+  {FAQ.map((item, i) => (
+    <details class="rv" open={i === 0}>
+      <summary>{item.q}<i aria-hidden="true"></i></summary>
+      <div class="a">
+        <p>
+          {item.link
+            ? <Fragment>{item.link.before}<a href={item.link.href}>{item.link.text}</a>{item.link.after}</Fragment>
+            : item.a}
+        </p>
+      </div>
+    </details>
+  ))}
+</div>

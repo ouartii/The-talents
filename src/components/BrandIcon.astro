@@ -1,0 +1,11 @@
+---
+import { BRAND_ICONS, type BrandIconName } from '@/data/icons';
+
+interface Props {
+  name: BrandIconName;
+}
+const icon = BRAND_ICONS[Astro.props.name];
+---
+{icon.fill
+  ? <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" set:html={icon.body} />
+  : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" set:html={icon.body} />}

@@ -1,0 +1,30 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import Cta from '@/components/Cta.astro';
+import { ROUTES } from '@/data/site';
+---
+<Base title="Regulier zwemmen" description="Reguliere zwemles bij Zwemschool The Talents: lessen van 45 minuten in kleine groepen, op eigen tempo naar zwemdiploma A, B of C.">
+  <PageHero title="Regulier" kicker="Zwemlespakket" lead="Ontdek het zwemavontuur bij Zwemschool The Talents." crumbs={[{ label: 'Zwemlespakketten' }, { label: 'Regulier' }]} />
+
+  <section class="band" style="padding-top:clamp(20px,3vw,40px)">
+    <div class="wrap split">
+      <div class="rv">
+        <h2>Ontdek het zwemavontuur</h2>
+        <p class="lead">Bij The Talents geloven we dat elk kind uniek is en op zijn eigen tempo leert. Daarom creëren we een veilige, stimulerende omgeving waar kinderen spelenderwijs leren zwemmen – met plezier als uitgangspunt en zelfvertrouwen als doel.</p>
+        <h3 class="mt">Leren zwemmen op maat</h3>
+        <p>Onze zwemlessen duren 45 minuten en zijn zo ingericht dat elk kind maximaal profiteert van de tijd in het water. Door kleine groepen en persoonlijke aandacht bouwen we stap voor stap aan de zwemvaardigheden, van de eerste kennismaking tot het vol trots behalen van een zwemdiploma.</p>
+        <p>We begeleiden kinderen naar hun zwemdiploma A, B of C, afhankelijk van hun niveau en ontwikkeling. In plaats van standaardtrajecten geloven wij in maatwerk: sommige kinderen hebben meer tijd nodig, anderen gaan juist sneller. En dat is helemaal oké.</p>
+        <p>Bekijk de prijzen op de pagina <a href={ROUTES.tarieven}>tarieven</a>.</p>
+        <ul class="ticks"><li>Zwemlessen van 45 minuten</li><li>Kleine groepen en persoonlijke aandacht</li><li>Op weg naar diploma A, B of C</li></ul>
+        <div class="btns"><a class="btn" href={ROUTES.inschrijven}>Inschrijven<Icon name="arr" class="arr" /></a><a class="btn ghost" href={ROUTES.tarieven}>Tarieven</a></div>
+      </div>
+      <div class="media rv d1">
+        <div class="frame" style="aspect-ratio:1"><img src="/img/kinderen-zwemles-groep.webp" alt="Kinderen juichen in het zwembad tijdens de reguliere zwemles" width="800" height="800" loading="lazy" /></div>
+        <div class="tag">45 minuten<small>per zwemles</small></div>
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

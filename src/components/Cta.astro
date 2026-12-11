@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import { ROUTES, SITE } from '@/data/site';
+
+interface Btn { href: string; label: string }
+interface Props {
+  title?: string;
+  text?: string;
+  primary?: Btn;
+  secondary?: Btn;
+}
+const {
+  title = SITE.tagline,
+  text = 'Uw kind kan vrijwel direct starten. Schrijf in via het online inschrijfformulier, of meld u vrijblijvend aan voor een proefles.',
+  primary = { href: ROUTES.inschrijven, label: 'Inschrijven' },
+  secondary = { href: ROUTES.proefles, label: 'Proefles aanvragen' },
+} = Astro.props;
+---
+<section class="band">
+  <div class="wrap">
+    <div class="cta rv">
+      <div>
+        <h2>{title}</h2>
+        <p>{text}</p>
+        <div class="btns">
+          <a class="btn" href={primary.href}>{primary.label}<Icon name="arr" class="arr" /></a>
+          <a class="btn ghost light" href={secondary.href}>{secondary.label}</a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="3 6" />
+          <circle cx="60" cy="60" r="38" fill="none" stroke="#fff" stroke-width="24" />
+          <circle cx="60" cy="60" r="38" fill="none" stroke="#0E1660" stroke-width="24" stroke-dasharray="20.85 38.84" stroke-dashoffset="10.4" />
+          <circle cx="60" cy="60" r="26" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="1.5" />
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>

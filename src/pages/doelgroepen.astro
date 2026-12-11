@@ -1,0 +1,52 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import Cta from '@/components/Cta.astro';
+import type { IconName } from '@/data/icons';
+import { ROUTES } from '@/data/site';
+
+const tracks: { href: string; title: string; text: string; icon: IconName }[] = [
+  { href: ROUTES.zwemAbc, title: 'Zwem-ABC', text: 'De basis voor zwemveiligheid: diploma A, B en C.', icon: 'abc' },
+  { href: ROUTES.peuterzwemmen, title: 'Peuterzwemmen', text: 'Spelenderwijs watervrij worden, vanaf 3,5 jaar.', icon: 'child' },
+  { href: ROUTES.specifiek, title: 'Specifieke doelgroepen', text: 'Zwemvaardigheid 1, 2 en 3, snorkelen en speciaal onderwijs.', icon: 'mask' },
+];
+---
+<Base title="Doelgroepen" description="Leren zwemmen met vertrouwen bij Zwemschool The Talents. ENVOZ-diploma's die wereldwijd erkend zijn. Zwem-ABC, peuterzwemmen en specifieke doelgroepen.">
+  <PageHero title="Doelgroepen" kicker="Voor ieder kind" lead="Zwemschool The Talents – leren zwemmen met vertrouwen." crumbs={[{ label: 'Doelgroepen' }]} />
+
+  <section class="band" style="padding-top:clamp(20px,3vw,40px)">
+    <div class="wrap split">
+      <div class="rv">
+        <h2>Leren zwemmen met vertrouwen</h2>
+        <p>Bij Zwemschool The Talents krijgt ieder kind de kans om op een veilige, prettige en professionele manier te leren zwemmen. Dankzij onze samenwerking met ENVOZ krijgt jouw kind niet alleen een diploma, maar een waardevol bewijs van echte zwemvaardigheid – overal ter wereld.</p>
+        <div class="card" style="background:var(--navy);color:#E8EEFF;border-color:var(--navy);margin:24px 0">
+          <h3 style="color:#fff">ENVOZ-diploma’s zijn wereldwijd erkend!</h3>
+          <p style="color:#C9D5FF">De diploma’s die wij uitreiken worden uitgegeven via ENVOZ, aangesloten bij de International Federation of Swimming Teachers’ Associations (IFSTA). Dit betekent dat jouw kind een diploma ontvangt dat in veel landen erkend wordt – ideaal voor expatgezinnen of gezinnen die regelmatig reizen.</p>
+        </div>
+        <p>Heb je vragen over welk traject het beste bij jouw kind past? <a href={ROUTES.contact}>Neem gerust contact met ons op</a> – we denken graag met je mee.</p>
+      </div>
+      <div class="media rv d1">
+        <div class="frame" style="aspect-ratio:4/3"><img src="/img/diploma-en-shirt-800.webp" alt="ENVOZ zwemdiploma's en een shirt van The Talents" width="800" height="600" loading="lazy" /></div>
+        <div class="tag">ENVOZ &amp; IFSTA<small>Wereldwijd erkend</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band pool">
+    <div class="wrap">
+      <div class="sh rv"><h2>Kies het traject dat past</h2></div>
+      <div class="grid g3">
+        {tracks.map((t, i) => (
+          <a class:list={['card', 'lnk', 'rv', `d${i}`]} href={t.href}>
+            <span class="ic" style="color:var(--aqua)"><Icon name={t.icon} /></span>
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+            <span class="tlink">Bekijk {t.title.toLowerCase()}<Icon name="arr" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

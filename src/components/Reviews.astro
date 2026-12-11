@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import BrandIcon from './BrandIcon.astro';
+import { REVIEWS, SITE } from '@/data/site';
+---
+<div data-carousel>
+  <div class="revs" tabindex="0" role="region" aria-label="Reviews van ouders, gebruik de pijltjestoetsen om te scrollen">
+    {REVIEWS.map((r) => (
+      <article class="rev">
+        <p>{r.text}</p>
+        <div class="who">
+          <i class="av" style={`background:${r.color}`} aria-hidden="true">{r.name.charAt(0)}</i>
+          <div><b>{r.name}</b><span><BrandIcon name="google" />Google review</span></div>
+        </div>
+      </article>
+    ))}
+  </div>
+  <div class="revnav">
+    <a class="tlink" href={SITE.reviews}>Lees alle reviews op Google<Icon name="ext" /></a>
+    <div class="arrows">
+      <button class="rbtn" type="button" data-prev aria-label="Vorige review"><Icon name="left" /></button>
+      <button class="rbtn" type="button" data-next aria-label="Volgende review"><Icon name="arr" /></button>
+    </div>
+  </div>
+</div>
