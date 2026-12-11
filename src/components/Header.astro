@@ -11,7 +11,7 @@ const current = (href?: string) => (isCurrent(href) ? 'page' : undefined);
   <div class="wrap">
     <a href={`tel:${SITE.phone}`}><Icon name="phone" />{SITE.phoneLabel}</a>
     <a href={`mailto:${SITE.email}`} class="hide-xs"><Icon name="mail" />{SITE.email}</a>
-    <span class="push hide-s" style="display:inline-flex;gap:7px;align-items:center"><Icon name="pin" />{SITE.address}</span>
+    <span class="push addr hide-s"><Icon name="pin" />{SITE.address}</span>
     <a href={ROUTES.proefles} class="hide-xs"><Icon name="star" />Proefles aanvragen</a>
   </div>
 </div>
@@ -54,16 +54,20 @@ const current = (href?: string) => (isCurrent(href) ? 'page' : undefined);
     <img src="/img/logo-the-talents.png" alt="The Talents" width="404" height="184" />
     <button class="x" type="button" aria-label="Menu sluiten"><Icon name="x" /></button>
   </div>
-  {NAV.map((item) =>
-    item.children ? (
-      <Fragment>
-        <h4>{item.label}</h4>
-        {item.children.map((c) => <a class="dl" href={c.href} aria-current={current(c.href)}>{c.title}<Icon name="arr" /></a>)}
-      </Fragment>
-    ) : (
-      <a class="dl" href={item.href} aria-current={current(item.href)}>{item.label}<Icon name="arr" /></a>
-    )
-  )}
+  <nav class="dnav" aria-label="Mobiel menu">
+    {NAV.map((item) =>
+      item.children ? (
+        <details class="dgroup" open={item.children.some((c) => isCurrent(c.href))}>
+          <summary class="dl">{item.label}<Icon name="down" /></summary>
+          <div class="dsub">
+            {item.children.map((c) => <a href={c.href} aria-current={current(c.href)}>{c.title}<Icon name="arr" /></a>)}
+          </div>
+        </details>
+      ) : (
+        <a class="dl" href={item.href} aria-current={current(item.href)}>{item.label}<Icon name="arr" /></a>
+      )
+    )}
+  </nav>
   <a class="btn" href={ROUTES.inschrijven}>Inschrijven<Icon name="arr" class="arr" /></a>
   <a class="btn ghost light" style="margin-top:10px;width:100%" href={ROUTES.proefles}>Proefles aanvragen</a>
   <div class="contact">

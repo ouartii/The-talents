@@ -186,6 +186,19 @@ function initForms(): void {
   });
 }
 
+/* ---------- "Lees meer" op mobiel ---------- */
+function initReadMore(): void {
+  doc.querySelectorAll<HTMLButtonElement>('.more-btn').forEach((btn) => {
+    const block = btn.previousElementSibling;
+    if (!(block instanceof HTMLElement) || !block.matches('[data-more]')) return;
+    btn.addEventListener('click', () => {
+      const open = block.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Minder tonen' : 'Lees meer';
+    });
+  });
+}
+
 initHeader();
 initDropdowns();
 initDrawer();
@@ -193,3 +206,4 @@ initReveal();
 initCarousels();
 initEmbeds();
 initForms();
+initReadMore();
